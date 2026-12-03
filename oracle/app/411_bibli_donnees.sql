@@ -7,11 +7,11 @@ VALUES ('employe2','emp2');
 INSERT INTO utilisateur(nomutilisateur,motdepasse)
 VALUES ('employe3','emp3');
 
-INSERT INTO "session"(utilisateur_idutilisateur)
+INSERT INTO session(utilisateur_idutilisateur)
 VALUES(SELECT idutilisateur from utilisateur where nomutilisateur='employe2');
-INSERT INTO "session"(utilisateur_idutilisateur)
+INSERT INTO session(utilisateur_idutilisateur)
 VALUES(SELECT idutilisateur from utilisateur where nomutilisateur='employe3');
-INSERT INTO "session"(utilisateur_idutilisateur)
+INSERT INTO session(utilisateur_idutilisateur)
 VALUES(SELECT idutilisateur from utilisateur where nomutilisateur='employe1');
 
 INSERT INTO role(nomrole, utilisateur_idutilisateur)
