@@ -47,9 +47,9 @@ Puis, en équipe, notez dans le README du fork qui est le membre `k`, son entit�
 
 | k | Membre | Entité | Testeur de sa TAPI |
 | --- | --- | --- | --- |
-| 1 | Khalil Arrahmen Bouraoui | emprunt | Zakaria Harcha |
-| 2 | Zakaria Harcha | membre | Roxane Maniga |
-| 3 | Roxane Maniga | utilisateur | Khalil Arrahmen Bouraoui |
+| 1 |  |  |  |
+| 2 |  |  |  |
+| 3 |  |  |  |
 | 4 |  |  |  |
 
 ## Étape 1 – Le schéma (équipe)
