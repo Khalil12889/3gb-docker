@@ -1,5 +1,7 @@
 --Ecrit par Khalil Arrahmen Bouraoui a partir du script generer par DataModeler du fichier <<ModeleLogique projet.dmd>>
 
+SET SQLBLANKLINES ON
+
 --DROP TABLE EMPRUNT;
 --DROP TABLE LIVRE;
 --DROP TABLE AUTEUR;

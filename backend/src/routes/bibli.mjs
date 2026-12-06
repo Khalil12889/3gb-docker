@@ -14,9 +14,11 @@
 // =====================================================================
 
 import { Router } from "express";
+import membresRouter from "./bibli_membres.mjs";
 
 const router = Router();
 
 // Entites de l'equipe : une ligne import + une ligne router.use() chacune
+router.use("/membres", membresRouter);
 
 export default router;

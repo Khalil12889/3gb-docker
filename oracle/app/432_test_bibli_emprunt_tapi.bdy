@@ -21,7 +21,7 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
       FROM emprunt;
 
       -- act
-      g_reponse_obj := emprunt_tapi.retourner(l_id_emprunt);
+      g_reponse_obj := emprunt_api.retourner(l_id_emprunt);
 
       l_id_ret := JSON_VALUE(g_reponse_obj, '$.data[0].id');
 
@@ -42,7 +42,7 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
       -- arrange
 
       -- act
-      g_reponse_obj := emprunt_tapi.retourner(-1);
+      g_reponse_obj := emprunt_api.retourner(-1);
 
       l_status_code := JSON_VALUE(
          g_reponse_obj, '$.errors[0].code'
@@ -70,7 +70,7 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
       FROM emprunt;
 
       -- act
-      g_reponse_obj := emprunt_tapi.supprimer(
+      g_reponse_obj := emprunt_api.supprimer(
          l_id_emprunt, g_mode_test
       );
 
@@ -109,7 +109,7 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
       -- arrange
 
       -- act
-      g_reponse_obj := emprunt_tapi.supprimer(-1, g_mode_test);
+      g_reponse_obj := emprunt_api.supprimer(-1, g_mode_test);
 
       l_status := JSON_VALUE(
          g_reponse_obj, '$.errors[0].status'
@@ -147,7 +147,7 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
       FROM utilisateur;
 
       -- act
-      g_reponse_obj := emprunt_tapi.ajouter(
+      g_reponse_obj := emprunt_api.ajouter(
          l_id_membre,
          l_id_livre,
          l_id_utilisateur,
@@ -187,7 +187,7 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
       -- arrange
 
       -- act
-      g_reponse_obj := emprunt_tapi.ajouter(
+      g_reponse_obj := emprunt_api.ajouter(
          NULL,
          NULL,
          NULL,
@@ -222,7 +222,7 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
       FROM emprunt;
 
       -- act
-      g_reponse_obj := emprunt_tapi.modifier(
+      g_reponse_obj := emprunt_api.modifier(
          p_id_emprunt => l_id_emprunt,
          p_nouv_dateretourprevue => DATE '2030-01-10',
          p_test => g_mode_test
@@ -262,7 +262,7 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
       -- arrange
 
       -- act
-      g_reponse_obj := emprunt_tapi.modifier(
+      g_reponse_obj := emprunt_api.modifier(
          p_id_emprunt => -1,
          p_nouv_enretard => 1,
          p_test => g_mode_test
@@ -279,6 +279,6 @@ CREATE OR REPLACE PACKAGE BODY emprunt_api_tests IS
 
    END modifier_inexistant;
 
-END test_emprunt_tapi;
+END emprunt_api_tests;
 /
 SHOW ERRORS;
