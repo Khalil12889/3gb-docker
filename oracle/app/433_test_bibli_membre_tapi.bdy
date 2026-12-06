@@ -11,8 +11,7 @@ create or replace PACKAGE BODY membre_api_tests IS
     */
    PROCEDURE setup IS
    BEGIN
-    g_reponse_obj := membre_tapi.ins_membre(
-        NULL,
+    g_reponse_obj := membre_api.ins_membre(
         'Test',
         'Membre',
         '5145551234',
@@ -58,8 +57,7 @@ create or replace PACKAGE BODY membre_api_tests IS
         l_adresse_idAdresse := 1;
 
         -- act
-        g_reponse_obj := membre_tapi.ins_membre(
-            NULL,
+        g_reponse_obj := membre_api.ins_membre(
             l_nom,
             l_prenom,
             l_numeroTelephone,
@@ -107,8 +105,7 @@ create or replace PACKAGE BODY membre_api_tests IS
         l_adresse_idAdresse := 1;
 
         -- act
-        g_reponse_obj := membre_tapi.ins_membre(
-            NULL,
+        g_reponse_obj := membre_api.ins_membre(
             l_nom,
             l_prenom,
             l_numeroTelephone,
@@ -146,7 +143,7 @@ create or replace PACKAGE BODY membre_api_tests IS
 
 
         -- act
-        g_reponse_obj := membre_tapi.get_membre(l_id_membre, 2, 0, 2);
+        g_reponse_obj := membre_api.get_membre(l_id_membre, 2, 0, 2);
 
         l_id_membre := JSON_VALUE(g_reponse_obj, '$.data[0].id');
 
@@ -171,7 +168,7 @@ create or replace PACKAGE BODY membre_api_tests IS
         l_id_membre := -1;
 
         -- act
-        g_reponse_obj := membre_tapi.get_membre(l_id_membre);
+        g_reponse_obj := membre_api.get_membre(l_id_membre);
 
         DBMS_OUTPUT.PUT_LINE('g_reponse_obj: ' || g_reponse_obj);
 
@@ -202,7 +199,7 @@ create or replace PACKAGE BODY membre_api_tests IS
     l_id_membre := g_id_membre;
 
     -- act
-    g_reponse_obj := membre_tapi.upd_membre(
+    g_reponse_obj := membre_api.upd_membre(
         p_id_membre => l_id_membre,
         p_nom => l_nom,
         p_test => g_mode_test
@@ -236,7 +233,7 @@ create or replace PACKAGE BODY membre_api_tests IS
     l_status_expected := -2;
 
     -- act
-    g_reponse_obj := membre_tapi.upd_membre(
+    g_reponse_obj := membre_api.upd_membre(
         p_id_membre => l_id_membre,
         p_nom => l_nom,
         p_test => g_mode_test
@@ -268,7 +265,7 @@ create or replace PACKAGE BODY membre_api_tests IS
     l_id_membre := g_id_membre;
 
     -- act
-    g_reponse_obj := membre_tapi.del_membre(l_id_membre, g_mode_test);
+    g_reponse_obj := membre_api.del_membre(l_id_membre, g_mode_test);
 
     l_id_membre_ret := JSON_VALUE(g_reponse_obj, '$.data.id');
 
@@ -296,7 +293,7 @@ create or replace PACKAGE BODY membre_api_tests IS
     l_status_expected := -2;
 
     -- act
-    g_reponse_obj := membre_tapi.del_membre(l_id_membre, g_mode_test);
+    g_reponse_obj := membre_api.del_membre(l_id_membre, g_mode_test);
 
     l_status_code := COALESCE(
         JSON_VALUE(g_reponse_obj, '$.errors[0].code'),
