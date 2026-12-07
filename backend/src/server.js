@@ -24,6 +24,8 @@ import bibliRouter from "./routes/bibli.mjs";
 import accordRouter from "./routes/accord.mjs";
 import { ErreurApi, documentErreur } from "./lib/erreurs.mjs";
 
+import empruntRouter from "./routes/bibli_emprunt.mjs";
+
 const app = express();
 const port = Number(process.env.PORT) || 3010;
 
@@ -41,6 +43,9 @@ app.use((req, res, next) => {
 // Cours : routeur et controleur (routes/cours.mjs, controllers/cours.mjs)
 // ---------------------------------------------------------------------
 app.use("/api/cours", coursRouter);
+
+
+app.use("/api/emprunt", empruntRouter);
 
 // ---------------------------------------------------------------------
 // Equipes : un routeur par equipe, deja branche. Les equipes ajoutent
