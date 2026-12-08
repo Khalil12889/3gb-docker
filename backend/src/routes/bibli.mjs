@@ -19,6 +19,9 @@ const router = Router();
 
 // Entites de l'equipe : une ligne import + une ligne router.use() chacune
 
+import membresRouter from "./bibli_membres.mjs";
+router.use("/membres", membresRouter);
+
 import utilisateurRouter from "./bibli_utilisateur.mjs";
 router.use("/utilisateur", utilisateurRouter); 
 
